@@ -47,8 +47,7 @@ class MonitoreoView(ctk.CTkFrame):
         # Label para la imagen
         self.lbl_video = ctk.CTkLabel(self.video_frame, text="Cargando feed...", text_color="white")
         self.lbl_video.place(relx=0.5, rely=0.5, anchor="center")
-        
-        # --- CORRECCIÓN AQUÍ: Llamada con el nombre correcto ---
+    
         self.cargar_imagen_estatica()
 
         # Overlays
@@ -99,7 +98,6 @@ class MonitoreoView(ctk.CTkFrame):
         self.actualizar_dashboard()
         self.simular_proceso()
 
-    # --- MÉTODOS DE UI ---
     def crear_metrica(self, parent, label, valor):
         f = ctk.CTkFrame(parent, fg_color="transparent")
         f.pack(fill="x", pady=2)
@@ -144,7 +142,7 @@ class MonitoreoView(ctk.CTkFrame):
         if not self.simulating: return
 
         if self.paso_simulacion == 0: # BUSCANDO
-            self.scan_frame.configure(border_color="#FDC700") # Amarillo
+            self.scan_frame.configure(border_color="#FDC700") 
             self.lbl_scan_text.configure(text="ESCANEANDO...", text_color="#FDC700")
             
             self.lbl_placa_res.configure(text="...")
@@ -160,11 +158,11 @@ class MonitoreoView(ctk.CTkFrame):
             self.after(2500, self.simular_proceso)
 
         elif self.paso_simulacion == 1: # DETECTADO
-            self.scan_frame.configure(border_color="#10B981") # Verde
+            self.scan_frame.configure(border_color="#10B981")
             self.lbl_scan_text.configure(text="DETECTADO", text_color="#10B981")
             
             self.lbl_placa_res.configure(text="GFY-509-C")
-            self.lbl_estado_res.configure(text="✅ ACCESO AUTORIZADO", text_color="#15803D")
+            self.lbl_estado_res.configure(text="ACCESO AUTORIZADO", text_color="#15803D")
             self.card_resultado.configure(fg_color="#F0FDF4", border_color="#10B981")
             
             self.lbl_prop_val.configure(text="Juan Pérez")

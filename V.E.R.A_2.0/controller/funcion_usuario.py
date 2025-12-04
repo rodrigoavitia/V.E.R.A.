@@ -5,5 +5,5 @@ from conexionBD import *
 os.system("cls")
 
 
-def registrar_usuario(nombre, apellido_paterno, apellido_materno, tipo,estado):
-    usuario.Consultas.registrar_usuario(nombre, apellido_paterno, apellido_materno, tipo,estado)
+def registrar_usuario(nombre, apellido_paterno, apellido_materno, rol, estado):
+    usuario.Consultas.registrar_usuario(nombre, apellido_paterno, apellido_materno, rol, estado)

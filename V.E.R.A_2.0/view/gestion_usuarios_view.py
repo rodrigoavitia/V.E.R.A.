@@ -2,14 +2,14 @@ import customtkinter as ctk
 from tkinter import messagebox
 from model.usuarios import Consulta_usuarios
 
-# --- CLASE AUXILIAR PARA PEDIR CONTRASEÑA OCULTA ---
+
 class PasswordDialog(ctk.CTkToplevel):
-    def __init__(self, title="Seguridad", text="Ingrese contraseña:"):
+    def __init__(self, title="Seguridad", text="Ingrese contraseña:"): #CONFIRMACION DE LA CONTRASEÑA SUDOTE PARA ELIMINAR CUALQUIER SUDITO
         super().__init__()
         self.title(title)
         self.geometry("320x180")
         self.resizable(False, False)
-        self.attributes("-topmost", True) # Siempre encima
+        self.attributes("-topmost", True)
         
         self.password = None
         
@@ -61,7 +61,7 @@ class GestionUsuariosView(ctk.CTkFrame):
         ctk.CTkLabel(self.header, text="Gestión de Usuarios", font=("Arial", 24, "bold"), text_color="#111827").pack(side="left", padx=20, pady=20)
         ctk.CTkButton(self.header, text="Volver", fg_color="white", text_color="black", border_color="#E5E7EB", border_width=1, command=self.volver).pack(side="right", padx=20)
         ctk.CTkButton(self.header, text="+ Nuevo Usuario", fg_color="#10B981", font=("Arial", 14, "bold"), command=self.ir_registro).pack(side="right", padx=10)
-
+        
         # TABLA
         self.table_frame = ctk.CTkScrollableFrame(self, fg_color="transparent")
         self.table_frame.pack(fill="both", expand=True, padx=30, pady=10)

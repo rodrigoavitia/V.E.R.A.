@@ -10,9 +10,9 @@ class RegistrarVehiculo(ctk.CTkFrame):
         self.usuario_id_seleccionado = None
 
         self.datos_vehiculos = {
-            "Toyota": ["Corolla", "Yaris", "Hilux"], "Ford": ["Fiesta", "Focus", "Ranger"],
-            "Chevrolet": ["Spark", "Aveo", "Cruze"], "Nissan": ["Versa", "Sentra", "March"],
-            "Volkswagen": ["Jetta", "Vento", "Polo"], "Honda": ["Civic", "City", "CR-V"],
+            "Toyota": ["Corolla", "Yaris", "Hilux"], "Ford": ["Fiesta", "Focus", "Ranger"], "Otro": ["Otro"],
+            "Chevrolet": ["Spark", "Aveo", "Cruze"], "Nissan": ["Versa", "Sentra", "March"], "Otro": ["Otro"],
+            "Volkswagen": ["Jetta", "Vento", "Polo"], "Honda": ["Civic", "City", "CR-V"], "Otro": ["Otro"],
             "Kia": ["Rio", "Forte", "Seltos"], "Hyundai": ["Grand i10", "Elantra"], "Otro": ["Otro"]
         }
         self.lista_marcas = list(self.datos_vehiculos.keys())
@@ -135,7 +135,7 @@ class RegistrarVehiculo(ctk.CTkFrame):
         messagebox.showinfo("Éxito", "Vehículo registrado.")
         self.controller.show_frame("SudoteView")
 
-    # --- MAGIA: Carga Automática ---
+ 
     def verificar_preseleccion(self):
         d = self.controller.usuario_preseleccionado
         if d:

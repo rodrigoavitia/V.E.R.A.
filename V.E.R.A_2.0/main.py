@@ -26,7 +26,7 @@ class MainApp(ctk.CTk):
         # Maximizar ventana al iniciar (Windows)
         self.after(0, lambda: self.state('zoomed'))
         
-        # Protocolo para cierre seguro
+        # Protocolo para confirmar el cierre
         self.protocol("WM_DELETE_WINDOW", self.confirmar_cierre)
         
         # Variables de estado compartidas
@@ -71,7 +71,6 @@ class MainApp(ctk.CTk):
 
         frame = self.frames[page_name]
         
-        # --- HOOKS: Lógica específica al abrir cada pantalla ---
         
         # 1. Registrar Usuario: Cargar roles correctos
         if page_name == "RegistrarUsuario":

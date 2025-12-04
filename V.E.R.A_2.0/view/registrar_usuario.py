@@ -13,10 +13,7 @@ class RegistrarUsuario(ctk.CTkFrame):
         self.card = ctk.CTkFrame(self, fg_color="white", width=970, height=620, corner_radius=14)
         self.card.place(relx=0.5, rely=0.5, anchor="center")
         self.card.grid_propagate(False); self.card.pack_propagate(False)
-
-        # =================================================
-        # 1. PANEL DERECHO (Definido PRIMERO)
-        # =================================================
+        
         self.right_panel = ctk.CTkScrollableFrame(self.card, width=650, height=600, fg_color="transparent")
         self.right_panel.place(x=290, y=10)
 
@@ -49,9 +46,7 @@ class RegistrarUsuario(ctk.CTkFrame):
         )
         self.cb_rol.pack(fill="x", pady=(0, 5))
         
-        # =================================================
-        # 2. SECCIÓN DE CREDENCIALES (Ahora sí existe el padre)
-        # =================================================
+        # 2. SECCIÓN DE CREDENCIALES 
         self.frame_credenciales = ctk.CTkFrame(self.right_panel, fg_color="transparent")
         
         ctk.CTkLabel(self.frame_credenciales, text="Correo Institucional (Login) *", font=("Arial", 12, "bold"), text_color="#334155").pack(anchor="w", pady=(10, 5))
@@ -103,9 +98,7 @@ class RegistrarUsuario(ctk.CTkFrame):
         )
         self.btn_volver.pack(fill="x")
 
-        # =================================================
-        # 3. PANEL IZQUIERDO (Decorativo)
-        # =================================================
+        # 3. PANEL IZQUIERDO
         self.left_panel = ctk.CTkFrame(self.card, width=280, height=620, corner_radius=14, fg_color="#7DD3C0")
         self.left_panel.place(x=0, y=0)
         
@@ -146,7 +139,7 @@ class RegistrarUsuario(ctk.CTkFrame):
         Muestra campos de contraseña SOLO si el rol es EXACTAMENTE 'Sudito (Admin)'.
         Corregido para que 'Administrativo' NO active esto.
         """
-        if eleccion == "Sudito (Admin)": # <--- CORRECCIÓN CRÍTICA: Igualdad Exacta
+        if eleccion == "Sudito (Admin)":
             self.frame_credenciales.pack(fill="x", after=self.cb_rol, pady=10)
         else:
             self.frame_credenciales.pack_forget()
@@ -165,10 +158,9 @@ class RegistrarUsuario(ctk.CTkFrame):
             messagebox.showerror("Error", "Faltan campos obligatorios.")
             return
 
-        # CORRECCIÓN: Validación estricta también aquí
         if rol == "Sudito (Admin)":
             email_final = self.entry_correo.get()
-            pass_final = self.entry_pass.get() # TEXTO PLANO
+            pass_final = self.entry_pass.get()
             confirm = self.entry_confirm.get()
 
             if not email_final or not pass_final:
